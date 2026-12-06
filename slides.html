@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만들 것인가, 고를 것인가 · 학회 발표자료</title>
+<style>
+  :root{
+    --bg:#0d1014; --panel:#151a21; --line:#252c36;
+    --ink:#eef1f5; --dim:#9aa5b4; --gold:#d7a94a; --green:#4ec9a3; --red:#e2675a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    overflow:hidden;
+  }
+  #bar{position:fixed;top:0;left:0;height:3px;background:var(--gold);width:0;z-index:50;transition:width .25s ease}
+  .deck{height:100vh;display:flex;transition:transform .38s cubic-bezier(.4,.0,.2,1)}
+  .slide{
+    min-width:100vw;height:100vh;padding:64px 76px 56px;
+    display:flex;flex-direction:column;justify-content:center;position:relative;
+  }
+  .kicker{
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+    font-weight:700;margin-bottom:18px
+  }
+  h1{font-size:64px;line-height:1.14;letter-spacing:-.02em;font-weight:800}
+  h2{font-size:42px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin-bottom:28px}
+  h3{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--ink)}
+  p{font-size:20px;line-height:1.65;color:#cfd6e0}
+  .lead{font-size:24px;line-height:1.6;color:#dbe2ec;max-width:1000px}
+  .sub{font-size:18px;color:var(--dim);margin-top:22px}
+  .accent{color:var(--gold)}
+  .g{color:var(--green)}
+  .r{color:var(--red)}
+  .cols{display:grid;gap:26px;margin-top:8px}
+  .c2{grid-template-columns:1fr 1fr}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+  .card .n{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.08em}
+  .card h3{font-size:22px;margin:8px 0 10px}
+  .card p{font-size:16px;line-height:1.6;color:#b9c2cf}
+  table{width:100%;border-collapse:collapse;font-size:17px;margin-top:6px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  td strong{color:var(--ink)}
+  .num{font-variant-numeric:tabular-nums}
+  .big{font-size:56px;font-weight:800;letter-spacing:-.02em}
+  .big.g{color:var(--green)}
+  .big.r{color:var(--red)}
+  .quote{
+    border-left:3px solid var(--gold);padding:6px 0 6px 22px;
+    font-size:22px;line-height:1.6;color:#e6ebf2;max-width:980px
+  }
+  .foot{position:absolute;left:76px;bottom:28px;font-size:13px;color:#5d6877;letter-spacing:.06em}
+  .pageno{position:absolute;right:40px;bottom:26px;font-size:13px;color:#5d6877;font-variant-numeric:tabular-nums}
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .list p{margin-bottom:14px;font-size:19px}
+  .tag{display:inline-block;font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--dim);margin-right:8px}
+  .hint{position:fixed;right:24px;bottom:56px;font-size:12px;color:#4b5563}
+  @media (max-width:900px){
+    .slide{padding:44px 28px 48px}
+    h1{font-size:40px} h2{font-size:30px} .lead{font-size:19px} p{font-size:17px}
+    .c2,.c3,.two{grid-template-columns:1fr;gap:16px}
+    .big{font-size:40px} table{font-size:14px} th,td{padding:8px 10px}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide">
+    <div class="kicker">2026 · 개인 투자 자동화 구축 회고</div>
+    <h1>만들 것인가,<br><span class="accent">고를 것인가</span></h1>
+    <p class="lead" style="margin-top:28px">분석기·자동매매·아키텍처, 세 번의 결정에서 남은 것</p>
+    <p class="sub">3계좌 2억 2,182만원 · 1,132일 실측 · 이슈 기록 18건</p>
+    <div class="foot">MAKE OR BUY</div><div class="pageno">01 / 12</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="kicker">문제</div>
+    <h2>신호는 있는데, 집행이 안 된다</h2>
+    <div class="cols c3">
+      <div class="card"><div class="n">01</div><h3>3계좌 분산</h3><p>일반 9,664만 · ISA 1억 2,158만 · 선물 7,722 USDT</p></div>
+      <div class="card"><div class="n">02</div><h3>수동 집행 한계</h3><p>09:05 동시 주문, 부분 체결, 재시작 복구를 사람이 매일 반복할 수 없다</p></div>
+      <div class="card"><div class="n">03</div><h3>판단 편향</h3><p>분석기 하나로는 한 방향으로 치우친다. 틀렸을 때 알 방법이 없다</p></div>
+    </div>
+    <p class="lead" style="margin-top:30px">그래서 <strong>모두 직접 만들려고 했다.</strong> 그것이 첫 번째 실수였다.</p>
+    <div class="pageno">02 / 12</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="kicker">첫 시도</div>
+    <h2>직접 만들기의 함정</h2>
+    <div class="two">
+      <div class="list">
+        <p>· 분석기 1개 → <span class="r">결론이 늘 같다</span></p>
+        <p>· 주문 코드 직접 구현 → <span class="r">버그가 곧 손실</span></p>
+        <p>· 아키텍처부터 결정 → <span class="r">3주를 구조 고민에 소모</span></p>
+        <p style="margin-top:22px">고칠수록 예외 처리가 늘고,<br>예외가 늘수록 멈췄다.</p>
+      </div>
+      <div class="quote">직접 만드는 데 쓴 시간의 대부분은<br>기능이 아니라 <span class="accent">버그</span>를 잡는 데 들어갔다.</div>
+    </div>
+    <div class="pageno">03 / 12</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <div class="kicker">결정</div>
+    <h2>세 번의 결정</h2>
+    <table>
+      <tr><th>대상</th><th>처음 계획</th><th>최종</th><th>이유</th></tr>
+      <tr><td><strong>분석기</strong></td><td>직접 1개</td><td class="g">관점 3개 병렬</td><td>편향 상쇄 · 교차 검증</td></tr>
+      <tr><td><strong>자동매매</strong></td><td>직접 구현</td><td class="g">검증된 엔진에 위임</td><td>버그 = 손실</td></tr>
+      <tr><td><strong>아키텍처</strong></td><td>클린/레이어드</td><td class="g">SOLID + 단일 폴더</td><td>유지보수 · 에이전트 가독성</td></tr>
+    </table>
+    <p class="lead" style="margin-top:26px">직접 만든 것은 <strong>규칙</strong>, 가져온 것은 <strong>실행과 시각</strong>이었다.</p>
+    <div class="pageno">04 / 12</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="kicker">결정 1 · 분석기</div>
+    <h2>왜 하나로 부족했나</h2>
+    <div class="two">
+      <div>
+        <table>
+          <tr><th>관점</th><th>판정 (12/03)</th><th>확신</th></tr>
+          <tr><td>자체 엔진</td><td>주문 없음</td><td class="num">—</td></tr>
+          <tr><td>가치</td><td class="g">동의</td><td class="num">75</td></tr>
+          <tr><td>모멘텀</td><td class="g">동의</td><td class="num">76</td></tr>
+          <tr><td>리스크</td><td class="r">주의</td><td class="num">82</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="big g">2 : 1</div>
+        <p style="margin-top:10px">동의 2 · 주의 1 → 집행 보류</p>
+        <p style="margin-top:18px">리스크가 지적한 <strong>단일 팩터 집중</strong>은 실제 구조적 약점이었다.</p>
+      </div>
+    </div>
+    <p class="sub">같은 데이터, 다른 프레임 → 갈림 자체가 경고 신호 · 추가 비용 0원</p>
+    <div class="pageno">05 / 12</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="kicker">결정 2 · 자동매매</div>
+    <h2>직접 만들다 멈춘 이유</h2>
+    <table>
+      <tr><th>버그 유형</th><th>실제 사례</th><th>결과</th></tr>
+      <tr><td>시간대</td><td>EC2 UTC → 09:05를 00:05로 판정</td><td class="r">집행 영구 SKIP</td></tr>
+      <tr><td>상태 동기화</td><td>16:00 신호가 9시간 전 잔고 사용</td><td class="r">과다 주문</td></tr>
+      <tr><td>중복 방지</td><td>같은 종목·방향 재주문</td><td class="r">이중 매수</td></tr>
+      <tr><td>스위치</td><td>LIVE 생성 전 실행</td><td>DRY-RUN 통과</td></tr>
+      <tr><td>한도</td><td>2,000만 상한 &lt; ISA 슬리브 2,740만</td><td>부분 집행</td></tr>
+    </table>
+    <p class="lead" style="margin-top:22px">주문 코드는 <strong>한 줄 버그가 곧 손실</strong>이다.</p>
+    <div class="pageno">06 / 12</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <div class="kicker">결정 3 · 아키텍처</div>
+    <h2>고민은 길었고, 결론은 짧았다</h2>
+    <table>
+      <tr><th>접근</th><th>실제 효과</th><th>판정</th></tr>
+      <tr><td>레이어드</td><td>파일 증가 · 이동 비용</td><td>보류</td></tr>
+      <tr><td>어댑터 · 헥사고날</td><td>교체 지점 명확, 초기 비용 큼</td><td>부분 채택</td></tr>
+      <tr><td>클린</td><td>경계는 좋지만 1인 유지에 과함</td><td>보류</td></tr>
+      <tr><td><strong>SOLID + 단일 폴더</strong></td><td>읽기 · 검색 · 에이전트 투입 용이</td><td class="g">채택</td></tr>
+    </table>
+    <div class="quote" style="margin-top:26px">어떤 아키텍처든 SOLID를 지키면 읽힌다.<br>중요한 것은 <span class="accent">한 폴더에 모든 맥락을 두는 것</span>.</div>
+    <div class="pageno">07 / 12</div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <div class="kicker">AI 시대의 구조</div>
+    <h2>사람이 읽는 구조에서, 에이전트가 읽는 구조로</h2>
+    <div class="cols c3">
+      <div class="card"><div class="n">데이터</div><h3>한 곳에</h3><p>설정·상태·원본·리포트를 같은 저장소에</p></div>
+      <div class="card"><div class="n">맥락</div><h3>스스로 찾게</h3><p>스냅샷을 git에 커밋해 에이전트가 읽도록</p></div>
+      <div class="card"><div class="n">이력</div><h3>커밋으로</h3><p>판정·수정·이슈를 저장소에 남김</p></div>
+    </div>
+    <p class="lead" style="margin-top:30px">폴더 하나에 다 있으면, <strong>어떤 모델을 붙여도</strong> 맥락을 스스로 찾는다.</p>
+    <div class="pageno">08 / 12</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <div class="kicker">기록</div>
+    <h2>이슈 18건, 그중 12건이 같은 뿌리</h2>
+    <table>
+      <tr><th>날짜</th><th>증상</th><th>원인 → 수정</th></tr>
+      <tr><td>11/30</td><td>자동 집행 영구 SKIP</td><td>EC2 UTC → KST 강제</td></tr>
+      <tr><td>12/02</td><td>레버리지 괴리 비정상</td><td>변동성 감쇠 → 원물 신호</td></tr>
+      <tr><td>12/03</td><td>09:05가 DRY-RUN</td><td>스위치 생성 순서</td></tr>
+      <tr><td>12/03</td><td>유효기간 +9시간</td><td>UTC 타임스탬프 → KST</td></tr>
+      <tr><td>12/04</td><td>자정 카톡 알림</td><td>24시간 폴링 → 장중만</td></tr>
+      <tr><td>12/06</td><td>청산거리 검사 무효</td><td><span class="num">0.805 &lt; 0.10</span> 항상 거짓</td></tr>
+    </table>
+    <p class="sub">기능 버그보다 <strong>경계 버그</strong>(시간·상태·순서)가 4배 많았다</p>
+    <div class="pageno">09 / 12</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <div class="kicker">현황</div>
+    <h2>지금의 구성</h2>
+    <table>
+      <tr><th>계층</th><th>도구</th><th>역할</th></tr>
+      <tr><td>데이터</td><td>FinanceDataReader</td><td>일봉 · 지수</td></tr>
+      <tr><td>분석</td><td>자체 엔진 + 관점 3개</td><td>게이트 · 비중 · 교차 검증</td></tr>
+      <tr><td>집행</td><td>GMA Runner</td><td>09:05 주문 · 스위치 · KILL</td></tr>
+      <tr><td>보고</td><td>모닝 브리프</td><td>매일 08:00 한 장</td></tr>
+      <tr><td>기록</td><td>GitHub</td><td>코드 · 상태 · 리포트</td></tr>
+    </table>
+    <p class="sub">일반 9,664만 · ISA 1억 2,158만 · 선물 7,722 USDT — <strong>전 계좌 게이트 OFF</strong></p>
+    <div class="pageno">10 / 12</div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <div class="kicker">결과와 한계</div>
+    <h2>무엇이 검증되었고, 무엇이 아직인가</h2>
+    <div class="cols c2">
+      <div class="card" style="border-color:#2b4a3f">
+        <div class="n" style="color:var(--green)">검증됨</div>
+        <h3>규칙과 절차</h3>
+        <p>게이트 판정 · 지시서 생성 · 실주문 4건 · 선물 1건 · 스위치/KILL · 국면별 백테스트 1,132일</p>
+      </div>
+      <div class="card" style="border-color:#4a3a2b">
+        <div class="n" style="color:var(--gold)">미검증</div>
+        <h3>자동 집행 실적</h3>
+        <p>게이트가 열린 적이 없어 <strong>자동 주문 0건</strong>. 백테스트는 인샘플, 494310 이력 1.4년</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:28px">학회 보고에서는 이 두 가지를 <strong>먼저</strong> 밝혀야 한다.</p>
+    <div class="pageno">11 / 12</div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <div class="kicker">교훈</div>
+    <h2>세 줄로 정리하면</h2>
+    <div class="list" style="margin-top:6px">
+      <p><span class="accent">1.</span> 판단은 <strong>여러 시각</strong>에 맡긴다 — 갈림이 곧 신호다</p>
+      <p><span class="accent">2.</span> 실행은 <strong>검증된 것</strong>에 맡긴다 — 버그는 곧 손실이다</p>
+      <p><span class="accent">3.</span> 구조는 <strong>SOLID와 한 폴더</strong>로 충분하다</p>
+    </div>
+    <p class="lead" style="margin-top:34px">다음 단계는 6거래일 뒤, <strong>첫 자동 진입을 기록하는 일</strong>이다.</p>
+    <p class="sub" style="margin-top:40px">감사합니다 · Q&amp;A</p>
+    <div class="pageno">12 / 12</div>
+  </section>
+
+</div>
+<div class="hint">← → 이동</div>
+<script>
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  const bar = document.getElementById('bar');
+  let i = 0;
+  function go(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    deck.style.transform = `translateX(-${i * 100}vw)`;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+  let x0 = null;
+  deck.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+  deck.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 55) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, {passive:true});
+  document.addEventListener('click', e => { if (e.clientX > innerWidth * 0.72) go(i + 1); });
+  const start = parseInt((location.hash || '#1').slice(1), 10);
+  go(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
